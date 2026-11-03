@@ -1,6 +1,8 @@
 /* Spacing and layout tokens. Source: Figma "Mlv-Andres", page Inicio (1:2).
-   The design has desktop frames only (1440 px): no tablet or mobile breakpoint
-   is defined in Figma. Breakpoints below are derived, not designed. */
+   Desktop frames are 1440 px; the "Móvil" page has 440 px frames (#1655). There
+   is no tablet frame: the 1024 px breakpoint is derived (#1349). At 640 px and
+   below, sizes are written as N * var(--u), where --u is 1 px of the 440 px
+   frame, so the layout matches Figma at 440 px and scales with the window. */
 :root {
   --page-width: 1440px;
   --page-gutter: 60px;      /* left edge of text: 50% - 660px */
@@ -19,7 +21,8 @@
 }
 @media (max-width: 640px) {
   :root {
+    --u: calc(100vw / 440);
     --page-gutter: 20px;
-    --menu-height: 84px;
+    --menu-height: calc(70 * var(--u));
   }
 }

@@ -1,47 +1,37 @@
 ---
 import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { blog as copy } from "../content/blog";
 
 import destacado from "../assets/blog/destacado.jpg";
 import articulo from "../assets/blog/articulo.jpg";
 
-// Copy as drawn in Figma (node 96:2).
+// Copy lives in src/content/blog.ts.
 // Every article links to /articulo, the only article page there is for now.
-// The design repeats one placeholder article in all four cards.
-const card = {
-  author: "Movimiento Libertario",
-  body: "Es un equipo de voluntarios tanto internos como externos que se creo para crear un espacio donde se puede conseguir asistencia médica, psicológica y legal en Venezuela.",
-};
-const rows = [
-  { id: "opinion", label: "OPINIÓN Y analisis", width: 247, articles: [card, card] },
-  { id: "comunicados", label: "COMUNICADOS Y ORGANIZACIÓN", width: 293, articles: [card, card] },
-];
+const widths: Record<string, number> = { opinion: 247, comunicados: 293 };
+const rows = copy.rows;
 ---
 
 <BaseLayout
-  title="Blog | Movimiento Libertario de Venezuela"
-  description="Opinión, análisis y comunicados del Movimiento Libertario de Venezuela."
+  title={copy.title}
+  description={copy.description}
   current="blog"
 >
   <main>
-    <h1 class="sr-only">Blog</h1>
+    <h1 class="sr-only">{copy.heading}</h1>
 
     <section class="destacado" aria-labelledby="destacado-title">
       <div class="destacado__text">
-        <h2 id="destacado-title"><a href="/articulo">ARTICULO DESTACADO</a></h2>
+        <h2 id="destacado-title"><a href="/articulo">{copy.featured.title}</a></h2>
         <div class="text">
-          <p>
-            Es un equipo de voluntarios tanto internos como externos que se creo para crear un espacio donde se puede conseguir asistencia médica, psicológica y legal en Venezuela.
-          </p>
-          <p>
-            Asistiendo a cientos de personas mediante organizaciones de voluntarios asociadas y que tiene el objetivo de crear un apoyo real, sin importar posiciones políticas a los venezolanos.
-          </p>
+
+          {copy.featured.paragraphs.map((p) => <p>{p}</p>)}
         </div>
       </div>
       <Image
         class="destacado__photo"
         src={destacado}
-        alt="Venezuela después del 28 de julio"
+        alt={copy.featured.photoAlt}
         widths={[858, 1716]}
         sizes="858px"
         loading="eager"
@@ -51,15 +41,15 @@ const rows = [
     {
       rows.map((row) => (
         <section id={row.id} class="fila" aria-labelledby={`${row.id}-title`}>
-          <h2 id={`${row.id}-title`} class="fila__label" style={`width:${row.width}px`}>
-            {row.label}
+          <h2 id={`${row.id}-title`} class="fila__label" style={`width:${widths[row.id]}px`}>
+            <button type="button" class="fila__btn" aria-pressed="false" data-filter={row.id}>{row.label}</button>
           </h2>
           <div class="fila__articles">
             {row.articles.map((a) => (
               <article class="articulo">
                 <a class="articulo__link" href="/articulo">
                   <Image src={articulo} alt="" widths={[531, 1062]} sizes="531px" />
-                  <p class="articulo__author">Autor: {a.author}</p>
+                  <p class="articulo__author">{copy.authorPrefix}{a.author}</p>
                   <p class="articulo__body">{a.body}</p>
                 </a>
               </article>
@@ -70,6 +60,33 @@ const rows = [
     }
   </main>
 </BaseLayout>
+
+<script>
+  // Category filter: a category button shows only its row; pressing it again, or
+  // opening /blog without a hash, shows everything. Footer links (/blog#opinion)
+  // open the page already filtered.
+  const rows = document.querySelectorAll<HTMLElement>(".fila");
+  const buttons = document.querySelectorAll<HTMLButtonElement>(".fila__btn");
+  function apply(active: string | null) {
+    rows.forEach((row) => {
+      row.hidden = active !== null && row.id !== active;
+    });
+    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === active)));
+  }
+  function fromHash(): string | null {
+    const id = location.hash.slice(1);
+    return Array.from(rows).some((r) => r.id === id) ? id : null;
+  }
+  buttons.forEach((b) =>
+    b.addEventListener("click", () => {
+      const next = b.getAttribute("aria-pressed") === "true" ? null : (b.dataset.filter ?? null);
+      apply(next);
+      history.replaceState(null, "", next ? `#${next}` : location.pathname);
+    }),
+  );
+  window.addEventListener("hashchange", () => apply(fromHash()));
+  apply(fromHash());
+</script>
 
 <style>
   .sr-only {
@@ -91,8 +108,8 @@ const rows = [
     color: var(--color-white);
   }
   .destacado__text {
-    width: 582px;
-    padding: 62px 0 0 var(--page-gutter);
+    width: 626px;
+    padding: 70px 0 0 var(--page-gutter);
   }
   .destacado h2 {
     color: var(--color-brand-yellow);
@@ -103,15 +120,17 @@ const rows = [
   .destacado__text .text {
     max-width: 468px;
     font-size: var(--fs-15);
+    line-height: 17px;
     text-align: justify;
   }
   .destacado__text .text p + p {
     margin-top: 1lh;
   }
   .destacado__photo {
-    width: 858px;
+    width: 814px;
     height: 331px;
     object-fit: cover;
+    object-position: 50% 41.3%;
   }
 
   /* Article rows: label button at x 129, cards 531 px wide, 121 px apart. */
@@ -121,27 +140,51 @@ const rows = [
     padding-left: 129px;
   }
   .fila + .fila {
-    margin-top: 102px;
+    margin-top: 88px;
   }
   .fila:last-child {
-    margin-bottom: 79px;
+    margin-bottom: 65px;
   }
   .fila__label {
     display: flex;
     align-items: center;
     justify-content: center;
     height: 57px;
-    margin-bottom: 55px;
+    margin-bottom: 66px;
     background: var(--color-grey-300);
     color: var(--color-black);
     font-size: var(--fs-15);
     line-height: var(--lh-normal);
     text-align: center;
   }
+  .fila[hidden] {
+    display: none;
+  }
+  .fila__btn {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    line-height: inherit;
+    cursor: pointer;
+  }
+  .fila__btn:hover,
+  .fila__btn[aria-pressed="true"] {
+    background: var(--color-ink);
+    color: var(--color-white);
+  }
   .fila__articles {
     display: grid;
     grid-template-columns: repeat(2, 531px);
     column-gap: 121px;
+  }
+  /* Figma draws the right card of each row 2 px lower than the left one. */
+  @media (min-width: 1025px) {
+    .articulo:nth-child(2) {
+      margin-top: 2px;
+    }
   }
   .destacado h2 a,
   .articulo__link {
@@ -167,7 +210,7 @@ const rows = [
     text-align: justify;
   }
 
-  /* Tablet and mobile (derived): featured block and rows stack. */
+  /* Tablet and mobile (derived, #1349): featured block and rows stack. */
   @media (max-width: 1024px) {
     .destacado {
       flex-direction: column;
@@ -212,6 +255,55 @@ const rows = [
     .destacado h2 {
       font-size: var(--fs-32);
       line-height: 1.1;
+    }
+  }
+
+  /* Mobile: Figma Móvil 440 px frame, 1 u = 1 px of the frame (see spacing.css). Body copy keeps a 14 px floor. */
+  @media (max-width: 640px) {
+    .destacado__text {
+      padding: calc(38 * var(--u)) calc(30 * var(--u)) calc(33 * var(--u)) calc(21 * var(--u));
+    }
+    .destacado h2 {
+      margin-bottom: calc(16 * var(--u));
+      font-size: calc(24 * var(--u));
+      line-height: calc(28 * var(--u));
+    }
+    .destacado__text .text {
+      font-size: max(14px, calc(8.2 * var(--u)));
+      line-height: max(20px, calc(11 * var(--u)));
+      text-align: left;
+    }
+    .destacado__photo {
+      height: calc(141 * var(--u));
+      object-position: right 60%;
+    }
+    .fila {
+      margin-top: calc(25 * var(--u));
+      padding-inline: calc(44 * var(--u));
+    }
+    .fila + .fila {
+      margin-top: calc(40 * var(--u));
+    }
+    .fila__label {
+      width: calc(177 * var(--u)) !important;
+      min-width: fit-content;
+      height: calc(34 * var(--u));
+      margin: 0 auto calc(30 * var(--u));
+      font-size: max(12px, calc(9.5 * var(--u)));
+    }
+    .fila__btn {
+      padding-inline: 12px;
+    }
+    .articulo img {
+      aspect-ratio: 350 / 199;
+    }
+    .articulo__author {
+      font-size: max(12px, calc(10 * var(--u)));
+    }
+    .articulo__body {
+      font-size: max(14px, calc(8.2 * var(--u)));
+      line-height: max(20px, calc(11 * var(--u)));
+      text-align: left;
     }
   }
 </style>

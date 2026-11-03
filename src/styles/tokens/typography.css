@@ -1,7 +1,9 @@
 /* Type tokens. Source: Figma "Mlv-Andres", page Inicio (1:2).
    Figma variable defined: Body Large/Line Height = 24 (see --lh-body-large).
    Chamelton 10 Display (Regular, Black) is served from public/fonts; the body
-   families are not bundled and fall back to system fonts. */
+   DejaVu Sans (Book, Bold, Oblique; Latin subset, woff2) is served from public/fonts,
+   licence in public/fonts/DEJAVU-LICENSE.txt. Lucida Sans (proprietary; TTFs supplied by the team) is
+   declared below as --font-lucida for blocks that need it. */
 @font-face {
   font-family: "Chamelton 10 Display";
   src: url("/fonts/Chamelton10-Rg.otf") format("opentype");
@@ -16,9 +18,59 @@
   font-style: normal;
   font-display: swap;
 }
+@font-face {
+  font-family: "DejaVu Sans";
+  src: url("/fonts/DejaVuSans-Book.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DejaVu Sans";
+  src: url("/fonts/DejaVuSans-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DejaVu Sans";
+  src: url("/fonts/DejaVuSans-Oblique.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lucida Sans";
+  src: url("/fonts/LucidaSans-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lucida Sans";
+  src: url("/fonts/LucidaSans-Demibold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lucida Sans";
+  src: url("/fonts/LucidaSans-Italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lucida Sans";
+  src: url("/fonts/LucidaSans-DemiboldItalic.ttf") format("truetype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
 :root {
   --font-display: "Chamelton 10 Display", system-ui, sans-serif; /* weights used: Regular, Black */
-  --font-body: "DejaVu Sans", "Lucida Sans", system-ui, sans-serif; /* Book, Bold, Oblique; some blocks use Lucida Sans */
+  --font-body: "DejaVu Sans", "Lucida Sans", system-ui, sans-serif; /* Book, Bold, Oblique; Figma sets body copy in DejaVu */
+  --font-lucida: "Lucida Sans", "DejaVu Sans", system-ui, sans-serif; /* bundled TTFs; use only where Figma shows Lucida */
 
   --fs-11: 0.6875rem; /* proposal card text */
   --fs-14: 0.875rem;  /* footer small print, leader name/role */

@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { index as copy } from "../content/index";
 
 import fotoHero from "../assets/inicio/foto-hero.webp";
 import franja from "../assets/inicio/franja-negra.svg";
@@ -28,71 +29,68 @@ import comparte from "../assets/inicio/comparte.jpg";
 import maskComparte from "../assets/inicio/mask-comparte.svg";
 
 const leaders = [
-  { name: "Yomar Moreno", role: "coordinador general", photo: yomar, mask: maskYomar, button: botonB },
-  { name: "óscar torrealba", role: "secretario general", photo: oscar, mask: maskOscar, button: botonA },
-  { name: "Eduardo castillo", role: "secretario de comunicaciones", photo: educardo, mask: maskEducardo, button: botonB },
-  { name: "CÉSAR BAÉZ", role: "comisión de garantías", photo: cesar, mask: maskCesar, button: botonA },
+  { photo: yomar, mask: maskYomar, button: botonB },
+  { photo: oscar, mask: maskOscar, button: botonA },
+  { photo: educardo, mask: maskEducardo, button: botonB },
+  { photo: cesar, mask: maskCesar, button: botonA },
 ];
 
-// Copy as drawn in Figma (node 1:2).
+// Copy lives in src/content/index.ts; photos are paired by position.
 const proposals = [
-  { title: ["REPÚBLICA", "PARLAMENTARIA"], photo: propParlamento, body: "Es un tipo de organización política donde el único poder originario es el legislativo, por lo tanto el Poder Ejecutivo es elegido por el parlamento." },
-  { title: ["DEMOCRACIA", "LÍQUIDA"], photo: propDemocracia, body: "La democracia líquida logra mediante un parlamento virtual que los ciudadanos voten las propuestas de sus representantes en los parlamentos, como organizar iniciativas para vetar o realizar referéndums." },
-  { title: ["GOBIERNO", "COLEGIADO"], photo: propColegiado, body: "El Gobierno Colegiado no es un “ministro”, ni un “jefe de Estado”, es un grupo determinado de personas pertenecientes a distintos partidos políticos elegidos de manera proporcional a los votos existentes en el parlamento, que toma decisión de forma grupal." },
-  { title: ["CONFEDERACIÓN Y REPÚBLICA"], photo: propConfederacion, body: "Es una forma de organización donde las regiones y municipios pueden conservar su soberanía y NO delegarlas a un Estado Federal –que tienen la tendencia de pervertirse–, permitiendo así a las regiones y municipios separarse del territorio cuando los mandatos coactivos del Ejecutivo atenten contra los intereses de estas." },
-  { title: ["LIBRE", "MERCADO"], photo: propLibreMercado, body: "Es la máxima libertad económica basada en el individuo, con esto queremos expresar que la sociedad no necesita un planificador central para que el orden exista, sino todo lo contrario: todo orden debe ser espontáneo si lo que se busca es la libertad a través de la cooperación social pacífica." },
-  { title: ["VETOS MUNICIPALES Y ESTATALES"], photo: propMunicipios, body: "Este mecanismo institucional permitiría que las regiones y los municipios puedan decidir no reconocer una legislación y mantener su legislación anterior o no tener ninguna en esa materia." },
+  { photo: propParlamento },
+  { photo: propDemocracia },
+  { photo: propColegiado },
+  { photo: propConfederacion },
+  { photo: propLibreMercado },
+  { photo: propMunicipios },
 ];
 ---
 
 <BaseLayout
-  title="Movimiento Libertario de Venezuela"
-  description="Porque una Venezuela libre es posible."
+  title={copy.title}
+  description={copy.description}
 >
   <main>
     <div class="hero-wrap">
     <section class="hero" aria-labelledby="hero-title">
       <Image class="hero__photo" src={fotoHero} alt="" widths={[666, 1332]} sizes="666px" />
       <div class="container hero__text">
-        <h1 id="hero-title">PORQUE UNA <u>VENEZUELA</u><br />LIBRE ES POSIBLE</h1>
-        <p>
-          El Movimiento Libertario de Venezuela es un movimiento político fundado en agosto de 2015, en la ciudad de Maracay, por un grupo de jóvenes que venían del movimiento de <strong>autoconvocados</strong> y de las protestas de 2014. Comprometidos en defender la libertad de todos los venezolanos frente al régimen <em>autoritario socialista</em> que oprime nuestro pueblo.
-        </p>
-        <p>
-          Estamos convencidos que la solución tanto del autoritarismo como de los problemas históricos de Venezuela, solo tienen como respuesta la <strong>LIBERTAD</strong>. Defendemos una sociedad libre donde se defienda la propiedad privada, el libre mercado y las libertades individuales.
-        </p>
-      </div>
+        <h1 id="hero-title">{copy.hero.titleBefore}<u>{copy.hero.titleUnderlined}</u><br />{copy.hero.titleAfter}</h1>
+
+        {copy.hero.paragraphs.map((p) => (
+        <p>{p.map((r) => typeof r === "string" ? r : "strong" in r ? <strong>{r.strong}</strong> : "strongEm" in r ? <strong><em>{r.strongEm}</em></strong> : "em" in r ? <em>{r.em}</em> : <u>{r.u}</u>)}</p>
+        ))}
+            </div>
     </section>
 
-    <section class="franja" aria-label="Libertad">
+    <section class="franja" aria-label={copy.franja.ariaLabel}>
       <img class="franja__band" src={franja.src} alt="" />
-      <img class="franja__word" src={libertad.src} alt="LIBERTAD" />
+      <img class="franja__word" src={libertad.src} alt={copy.franja.wordAlt} />
     </section>
     </div>
 
-    <section class="libertarismo container" aria-label="Libertarismo">
+    <section class="libertarismo container" aria-label={copy.libertarismo.ariaLabel}>
       <div class="libertarismo__text">
-        <p>
-          El libertarismo, como ideología, surge de la necesidad innata del ser humano de vivir en libertad, de ser dueño de su destino y de buscar su felicidad sin la interferencia coercitiva de otros. Sin embargo, este anhelo universal adquiere una profundidad particular cuando lo vemos a través del <strong>prisma de la historia venezolana</strong>, una nación que ha sido testigo de la lucha por la libertad desde sus albores.
-        </p>
-        <p>
-          Venezuela ha sido tierra de héroes que soñaron con la libertad y que lucharon por ella con sangre y sacrificio. Simón Bolívar, Francisco de Miranda, Andrés Bello y tantos otros vieron en la emancipación no solo la liberación de un pueblo, sino la creación de una nueva sociedad basada en la justicia, la autonomía y la dignidad. Estos hombres entendieron que la libertad no era un regalo, sino una conquista, y que debía ser defendida contra toda tiranía. Estos héroes en su visión panamericana, no solo liberaron a Venezuela, sino que también trazaron el camino hacia la libertad y la independencia para todo un continente. Su lucha no fue solo militar, sino también intelectual y filosófica, sentando las bases de lo que hoy reconocemos como un espíritu <strong>libertario precursor originario.</strong>
-        </p>
-      </div>
-      <img class="libertarismo__word" src={libertarismo.src} alt="LIBERTARISMO" />
+
+        {copy.libertarismo.paragraphs.map((p) => (
+        <p>{p.map((r) => typeof r === "string" ? r : "strong" in r ? <strong>{r.strong}</strong> : "strongEm" in r ? <strong><em>{r.strongEm}</em></strong> : "em" in r ? <em>{r.em}</em> : <u>{r.u}</u>)}</p>
+        ))}
+            </div>
+      <img class="libertarismo__word" src={libertarismo.src} alt={copy.libertarismo.wordAlt} />
+      <span class="libertarismo__title" aria-hidden="true">{copy.libertarismo.wordAlt}</span>
     </section>
 
     <section aria-labelledby="equipo-title">
       <div class="equipo-band">
         <img src={nuestroEquipo.src} alt="" />
-        <h2 id="equipo-title" class="sr-only">NUESTRO EQUIPO</h2>
+        <h2 id="equipo-title" class="sr-only">{copy.equipo.title}</h2>
       </div>
     </section>
 
-    <section aria-label="Líderes">
+    <section aria-label={copy.leaders.ariaLabel}>
       <ul class="leaders container">
         {
-          leaders.map((l) => (
+          leaders.map((l, i) => (
             <li>
               <Image
                 class="leaders__photo"
@@ -102,8 +100,8 @@ const proposals = [
                 height={236}
                 style={`mask-image:url(${l.mask.src});-webkit-mask-image:url(${l.mask.src})`}
               />
-              <p class="leaders__name">{l.name}</p>
-              <p class="leaders__role">{l.role}</p>
+              <p class="leaders__name">{copy.leaders.people[i].name}</p>
+              <p class="leaders__role">{copy.leaders.people[i].role}</p>
               <img class="leaders__button" src={l.button.src} alt="" />
             </li>
           ))
@@ -113,43 +111,34 @@ const proposals = [
 
     <section class="band band--ink" aria-labelledby="objetivo-title">
       <div class="container objetivo">
-        <h2 id="objetivo-title">Nuestro OBJETIVO</h2>
+        <h2 id="objetivo-title">{copy.objetivo.title}</h2>
         <div class="objetivo__lead">
-          <p>
-            <strong>Somos la organización libertaria con mayor vigencia en Venezuela</strong>, teniendo como objetivo la creación de un movimiento de ciudadanos tanto dentro como fuera del país, para conformar líderes que promuevan y construyan una nación donde las libertades individuales y la cooperación pacífica sean nuestra realidad.
-          </p>
-          <p>
-            Promovemos la libertad como el valor más importante en la sociedad: el respeto a la vida, a las libertades individuales, al derecho a la propiedad y a la búsqueda de la felicidad.
-          </p>
-        </div>
-        <p class="objetivo__body">
-          Entendemos las circunstancias venezolanas dentro del régimen tiránico actual, por eso nos sumamos a la lucha contra el totalitarismo socialista y estamos comprometidos en la formación de núcleos de desobediencia. Todos los espacios que los libertarios podamos usar para generar la libertad de Venezuela deben ser ocupados, por eso trabajamos en la formación de activistas en las comunidades, partidos, organizaciones comunitarias, universidades, empresas y redes internacionales.
-        </p>
+
+          {copy.objetivo.lead.map((p) => (
+          <p>{p.map((r) => typeof r === "string" ? r : "strong" in r ? <strong>{r.strong}</strong> : "strongEm" in r ? <strong><em>{r.strongEm}</em></strong> : "em" in r ? <em>{r.em}</em> : <u>{r.u}</u>)}</p>
+          ))}
+                </div>
+        <p class="objetivo__body">{copy.objetivo.body}</p>
       </div>
     </section>
 
     <section class="band band--grey" aria-labelledby="promesa-title">
       <div class="container promesa">
         <div class="promesa__text">
-          <p>
-            Venezuela está sumida en un <strong>régimen socialista tiránico</strong>, mismo que ha condenado a millones de venezolanos a la miseria más absoluta de su historia, la crisis de refugiados más grande de la historia de la región y a miles de venezolanos encarcelados por no rendirse en la defensa de la libertad.
-          </p>
-          <p>
-            Ante este contexto y entendiendo nuestro llamado histórico para hacer posible una Venezuela libre, entendemos que nuestras ideas libertarias son cruciales en este momento, siendo la contra posición más radical frente el socialismo del siglo XXI y el movimiento chavista que ha secuestrado el país. Por eso nos declaramos en resistencia frente al tirano y a los criminales que sostienen el régimen actual.
-          </p>
-          <p>
-            Esta realidad nos lleva a la organización civil y política para coordinar tanto de manera interna como externa a los venezolanos y aliados externos para luchar contra el socialismo. <strong>Por eso el liderazgo es crucial, para convencer, dirigir, comunicar e interactuar con un país que necesita de cada uno de nosotros.</strong>
-          </p>
-        </div>
-        <h2 id="promesa-title">VENEZUELA ES LA PROMESA</h2>
+
+          {copy.promesa.paragraphs.map((p) => (
+          <p>{p.map((r) => typeof r === "string" ? r : "strong" in r ? <strong>{r.strong}</strong> : "strongEm" in r ? <strong><em>{r.strongEm}</em></strong> : "em" in r ? <em>{r.em}</em> : <u>{r.u}</u>)}</p>
+          ))}
+                </div>
+        <h2 id="promesa-title">{copy.promesa.title}</h2>
       </div>
     </section>
 
     <section class="propuestas container" aria-labelledby="propuestas-title">
-      <h2 id="propuestas-title">PROPUESTAS PARA VENEZUELA</h2>
+      <h2 id="propuestas-title">{copy.propuestas.title}</h2>
       <ul>
         {
-          proposals.map((p) => (
+          proposals.map((p, i) => (
             <li>
               <Image
                 class="propuestas__photo"
@@ -160,8 +149,8 @@ const proposals = [
                 style={`mask-image:url(${maskPropuesta.src});-webkit-mask-image:url(${maskPropuesta.src})`}
               />
               <div>
-                <h3>{p.title.map((line) => <span>{line}</span>)}</h3>
-                <p>{p.body}</p>
+                <h3>{copy.propuestas.items[i].title.map((line) => <span>{line}</span>)}</h3>
+                <p>{copy.propuestas.items[i].body}</p>
               </div>
             </li>
           ))
@@ -178,7 +167,7 @@ const proposals = [
         height={233}
         style={`mask-image:url(${maskComparte.src});-webkit-mask-image:url(${maskComparte.src})`}
       />
-      <h2 id="comparte-title"><span>COMPARTE</span><br />NUESTRAS IDEAS</h2>
+      <h2 id="comparte-title"><span>{copy.comparte.emphasis}</span><br />{copy.comparte.rest}</h2>
     </section>
   </main>
 </BaseLayout>
@@ -195,6 +184,7 @@ const proposals = [
   /* Hero: 866 px tall in Figma; the black band sits over its bottom 291 px. */
   .hero {
     position: relative;
+    z-index: 1;
     height: 866px;
     overflow: hidden;
   }
@@ -256,6 +246,9 @@ const proposals = [
     width: 552px;
     justify-self: end;
   }
+  .libertarismo__title {
+    display: none;
+  }
 
   .equipo-band img {
     width: 100%;
@@ -294,6 +287,37 @@ const proposals = [
   .leaders__button {
     margin: 14px auto 0;
     width: 160px;
+  }
+
+  .leaders__role {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+  }
+  @media (min-width: 1025px) {
+    /* Figma: 172 px pills 20 px lower, two-line objective title in a 301 px column. */
+    .leaders__button {
+      width: 172px;
+      margin-top: 34px;
+    }
+    .leaders {
+      margin-bottom: 47px;
+    }
+    .band--ink {
+      height: 350px;
+    }
+    .band--ink > .container {
+      padding-block: 36px 0;
+    }
+    .band .objetivo {
+      grid-template-columns: 301px 1fr;
+      padding-right: 99px;
+    }
+    .band .objetivo h2 {
+      line-height: 65px;
+    }
+    .band .promesa {
+      padding-right: 95px;
+    }
   }
 
   .band {
@@ -367,7 +391,7 @@ const proposals = [
     margin: 0 auto;
     padding: 20px;
     list-style: none;
-    border: 1px dashed var(--color-grey-300);
+    border: 1px solid transparent; /* Figma frame outline not drawn; space kept */
   }
   .propuestas li {
     display: grid;
@@ -399,6 +423,43 @@ const proposals = [
     text-align: justify;
   }
 
+  @media (min-width: 1025px) {
+    /* Figma reads the proposals down each column and draws no frame. */
+    .propuestas ul {
+      grid-auto-flow: column;
+      grid-template-rows: repeat(3, auto);
+      gap: 30px 60px;
+      padding: 38px 20px 70px;
+      border-color: transparent;
+      position: relative;
+      left: -9px;
+    }
+    .propuestas li {
+      align-items: center;
+      min-height: 187px;
+    }
+    .propuestas li {
+      gap: 18px;
+    }
+    /* The 620 px mask box shows a 440 px photo; Figma puts it at x 297, title at x 765. */
+    section.comparte {
+      justify-content: flex-start;
+      gap: 0;
+      margin-bottom: 61px;
+    }
+    section.comparte .comparte__photo {
+      margin-left: 147px;
+    }
+    section.comparte h2 {
+      margin-left: -62px;
+    }
+    .propuestas__photo {
+      height: 187px;
+      mask-size: 100% 100%;
+      -webkit-mask-size: 100% 100%;
+    }
+  }
+
   .comparte {
     display: flex;
     align-items: center;
@@ -424,7 +485,7 @@ const proposals = [
     font-weight: 400;
   }
 
-  /* Tablet and mobile (derived): everything stacks in one column. */
+  /* Tablet and mobile (derived, #1349): everything stacks in one column. */
   @media (max-width: 1024px) {
     .hero {
       height: auto;
@@ -540,6 +601,198 @@ const proposals = [
     .propuestas h3 {
       font-size: var(--fs-18);
       line-height: 1.2;
+    }
+  }
+
+  /* Mobile: Figma Móvil 440 px frame, 1 u = 1 px of the frame (see spacing.css). Body copy keeps a 14 px floor.
+     Text comes first, then the black band with the photo over its right side. */
+  @media (max-width: 640px) {
+    .hero {
+      position: static;
+      z-index: auto;
+    }
+    .hero__photo {
+      position: absolute;
+      z-index: 1;
+      top: auto;
+      right: 0;
+      bottom: 0;
+      width: calc(192 * var(--u));
+      height: calc(250 * var(--u));
+      object-position: 30% top;
+    }
+    .hero__text {
+      padding: calc(50 * var(--u)) calc(30 * var(--u)) calc(57 * var(--u));
+    }
+    .hero h1 {
+      margin-bottom: calc(24 * var(--u));
+      font-size: calc(24 * var(--u));
+      line-height: calc(28 * var(--u));
+    }
+    .hero p,
+    .libertarismo__text p,
+    .objetivo p,
+    .promesa__text p {
+      font-size: max(14px, calc(8.2 * var(--u)));
+      line-height: max(20px, calc(10.5 * var(--u)));
+      text-align: left;
+    }
+    .franja,
+    .franja__band {
+      height: calc(250 * var(--u));
+    }
+    .franja__word {
+      left: calc(28 * var(--u));
+      bottom: calc(47 * var(--u));
+      width: calc(262 * var(--u));
+      height: auto;
+    }
+    .libertarismo {
+      display: flex;
+      flex-direction: column-reverse;
+      align-items: stretch;
+      gap: calc(26 * var(--u));
+      padding: calc(55 * var(--u)) calc(30 * var(--u)) calc(60 * var(--u));
+    }
+    /* The artwork is drawn on two lines; the Figma Móvil frame has one line, so the word is set as text. */
+    .libertarismo__word {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .libertarismo__title {
+      display: block;
+      font-family: var(--font-display);
+      font-weight: 900;
+      text-align: left;
+      font-size: calc(50 * var(--u));
+      line-height: 1;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .equipo-band {
+      display: flex;
+      align-items: center;
+      min-height: calc(68 * var(--u));
+      padding-inline: calc(20 * var(--u));
+      background: var(--color-brand-yellow);
+    }
+    .equipo-band img {
+      display: none;
+    }
+    .equipo-band .sr-only {
+      position: static;
+      width: calc(190 * var(--u));
+      height: auto;
+      overflow: visible;
+      clip-path: none;
+      font-size: calc(31 * var(--u));
+      line-height: calc(34 * var(--u));
+      text-transform: uppercase;
+    }
+    .leaders {
+      flex-direction: column;
+      align-items: center;
+      gap: calc(38 * var(--u));
+      margin-block: calc(60 * var(--u));
+    }
+    .leaders li {
+      width: calc(243 * var(--u));
+      font-size: max(14px, calc(13 * var(--u)));
+      line-height: calc(21 * var(--u));
+    }
+    .leaders__photo {
+      width: calc(243 * var(--u));
+      height: calc(243 * var(--u));
+    }
+    .leaders__name {
+      margin-top: calc(28 * var(--u));
+    }
+    .leaders__button {
+      width: calc(178 * var(--u));
+      margin-top: calc(26 * var(--u));
+    }
+    .band > .container {
+      padding: calc(40 * var(--u)) calc(30 * var(--u));
+    }
+    .objetivo {
+      gap: calc(18 * var(--u));
+    }
+    .objetivo h2,
+    .promesa h2 {
+      font-size: calc(34 * var(--u));
+      line-height: calc(40 * var(--u));
+    }
+    .promesa {
+      gap: calc(20 * var(--u));
+    }
+    .promesa h2 {
+      text-align: right;
+    }
+    .propuestas {
+      padding: calc(50 * var(--u)) calc(23 * var(--u)) calc(24 * var(--u));
+    }
+    .propuestas h2 {
+      margin-bottom: calc(30 * var(--u));
+      font-size: calc(38.5 * var(--u));
+      line-height: calc(46 * var(--u));
+    }
+    .propuestas ul {
+      gap: calc(40 * var(--u));
+      padding: 0;
+    }
+    .propuestas li {
+      grid-template-columns: calc(154 * var(--u)) minmax(0, 1fr);
+      gap: calc(15 * var(--u));
+      min-height: 0;
+    }
+    .propuestas__photo {
+      width: calc(154 * var(--u));
+    }
+    .propuestas h3 {
+      font-size: calc(24 * var(--u));
+      line-height: calc(26 * var(--u));
+      margin-bottom: calc(10 * var(--u));
+    }
+    /* Figma Móvil reads the proposals across the desktop columns: 1, 4, 2, 5, 3, 6. */
+    .propuestas li:nth-child(4) {
+      order: 1;
+    }
+    .propuestas li:nth-child(2) {
+      order: 2;
+    }
+    .propuestas li:nth-child(5) {
+      order: 3;
+    }
+    .propuestas li:nth-child(3) {
+      order: 4;
+    }
+    .propuestas li:nth-child(6) {
+      order: 5;
+    }
+    .propuestas li:nth-child(1) {
+      order: 0;
+    }
+    .propuestas li p {
+      font-size: max(14px, calc(8.2 * var(--u)));
+      line-height: max(20px, calc(10.5 * var(--u)));
+      text-align: left;
+    }
+    .comparte {
+      align-items: center;
+      gap: calc(20 * var(--u));
+      margin-block: calc(40 * var(--u)) calc(60 * var(--u));
+    }
+    .comparte__photo {
+      width: calc(319 * var(--u));
+    }
+    .comparte h2 {
+      align-self: flex-start;
+      margin-left: calc(2 * var(--u));
+      font-size: calc(34 * var(--u));
+      line-height: calc(38 * var(--u));
     }
   }
 </style>

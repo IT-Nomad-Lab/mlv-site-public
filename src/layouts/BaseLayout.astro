@@ -2,6 +2,7 @@
 import "../styles/global.css";
 import Menu from "../components/Menu.astro";
 import Footer from "../components/Footer.astro";
+import { site } from "../content/site";
 
 interface Props {
   title: string;
@@ -23,7 +24,7 @@ const ogImage = new URL("/og.jpg", Astro.site ?? Astro.url).href;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_VE" />
-    <meta property="og:site_name" content="Movimiento Libertario de Venezuela" />
+    <meta property="og:site_name" content={site.siteName} />
     <meta property="og:title" content={title} />
     {description && <meta property="og:description" content={description} />}
     <meta property="og:image" content={ogImage} />

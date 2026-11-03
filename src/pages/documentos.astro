@@ -1,106 +1,24 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { documentos as copy } from "../content/documentos";
 
-// Copy as drawn in Figma (node 80:41).
-// Bold runs are the DejaVu Sans Bold spans of the design. Files to download
-// do not exist yet, so "Descarga" renders as a non-link until they do.
-const left = [
-  {
-    id: "estatutos",
-    title: "estatutos fundacionales",
-    height: 222,
-    paragraphs: [
-      ["Los estatutos del movimiento son las reglas fundamentales que rigen nuestra organización."],
-      ["Aquí podrás encontrar cómo nos organizamos y cómo funcionan los procesos internos."],
-    ],
-  },
-  {
-    id: "informes",
-    title: "MANUAL DE informes",
-    height: 222,
-    paragraphs: [
-      [
-        "La organización está comprometida con ",
-        { strong: "la transparencia de sus procesos" },
-        ", por lo que todos los miembros disponen de un formato estándar para la entrega de informes, tanto de gestión como administrativos.",
-      ],
-    ],
-  },
-  {
-    id: "membresia",
-    title: "MANUAL DE MEMBRESÍA",
-    height: 222,
-    paragraphs: [
-      [
-        "Los miembros activistas y simpatizantes cuentan con un manual que explica cómo pueden colaborar abiertamente con la organización, con el fin de generar una estructura activa en ",
-        { strong: "defensa del pensamiento liberal-libertario." },
-      ],
-    ],
-  },
-  {
-    id: "estructura",
-    title: "MANUAL DE ESTRUCTURA",
-    height: 255,
-    paragraphs: [
-      [
-        "La organización es clave para alcanzar los objetivos que nos planteamos como libertarios. Por eso, nuestra prioridad es mantener una estructura sólida que brinde fortaleza y perdure en el tiempo.",
-      ],
-      ["Este manual explica cómo estamos organizados."],
-    ],
-  },
-];
-const right = [
-  {
-    id: "electoral",
-    title: "manual electoral",
-    height: 209,
-    paragraphs: [
-      [
-        "Para nosotros es importante la participación de todos los miembros en los procesos internos. Por ello, hemos diseñado los mecanismos necesarios para fomentar procesos electorales seguros y transparentes.",
-      ],
-    ],
-  },
-  {
-    id: "valores",
-    title: "manual DE VALORES",
-    height: 222,
-    paragraphs: [
-      ["Trabajamos para construir una sociedad libre y próspera."],
-      [
-        "Ser venezolano significa ser conscientes de la responsabilidad histórica que implica lograr esa meta. Los valores y principios que defendemos están orientados en esa dirección.",
-      ],
-    ],
-  },
-  {
-    id: "liderazgo",
-    title: "manual de liderazgo",
-    height: 222,
-    paragraphs: [
-      [
-        "El liderazgo es fundamental para los jóvenes libertarios. Frente a la sociedad venezolana, ",
-        {
-          strong:
-            "debemos formar líderes con fuerza, convicción, sacrificio y un ideario libertario bien consolidado.",
-        },
-      ],
-    ],
-  },
-];
+// Copy lives in src/content/documentos.ts. Bold runs are the DejaVu Sans Bold spans of the design.
+const heights: Record<string, number> = { estatutos: 222, informes: 222, membresia: 222, estructura: 255, electoral: 209, valores: 222, liderazgo: 222 };
 const columns = [
-  { id: "izquierda", docs: left },
-  { id: "derecha", docs: right },
+  { id: "izquierda", docs: ["estatutos", "informes", "membresia", "estructura"] },
+  { id: "derecha", docs: ["electoral", "valores", "liderazgo"] },
 ];
 ---
 
 <BaseLayout
-  title="Documentos | Movimiento Libertario de Venezuela"
-  description="Estatutos y manuales del Movimiento Libertario de Venezuela: informes, membresía, estructura, procesos electorales, valores y liderazgo."
+  title={copy.title}
+  description={copy.description}
   current="documentos"
 >
   <main>
     <section class="titulo" aria-labelledby="documentos-title">
       <div class="container">
-        <h1 id="documentos-title">nuestros documentos:</h1>
+        <h1 id="documentos-title">{copy.heading}</h1>
       </div>
     </section>
 
@@ -108,9 +26,11 @@ const columns = [
       {
         columns.map((col) => (
           <div class={`columna columna--${col.id}`}>
-            {col.docs.map((d) => (
-              <article id={`recursos-doc-${d.id}`} class="doc" style={`min-height:${d.height}px`} aria-labelledby={`doc-${d.id}`}>
-                <h2 id={`doc-${d.id}`}>{d.title}</h2>
+            {col.docs.map((id) => {
+              const d = copy.docs[id];
+              return (
+              <article id={`recursos-doc-${id}`} class="doc" style={`min-height:${heights[id]}px`} aria-labelledby={`doc-${id}`}>
+                <h2 id={`doc-${id}`}>{d.title}</h2>
                 <div class="text">
                   {d.paragraphs.map((p) => (
                     <p>
@@ -118,9 +38,10 @@ const columns = [
                     </p>
                   ))}
                 </div>
-                <span class="descarga">DESCARGA</span>
+                <span class="descarga">{copy.descargaLabel}</span>
               </article>
-            ))}
+              );
+            })}
           </div>
         ))
       }
@@ -143,30 +64,51 @@ const columns = [
     text-transform: uppercase;
   }
 
-  /* Two dashed columns: left 577 px at x 60, right 579 px at x 781, both from y 515. */
+  /* Two columns: left 576 px at x 60, right 576 px at x 783, both from y 515. */
   .documentos {
     display: grid;
-    grid-template-columns: 577px 579px;
-    column-gap: 144px;
+    grid-template-columns: 576px 576px;
+    column-gap: 147px;
     align-items: start;
     max-width: var(--page-width);
-    margin: 81px auto 120px;
+    margin: 81px auto 104px;
     padding-inline: var(--page-gutter);
   }
   .columna {
     display: flex;
     flex-direction: column;
-    padding: 17px 20px 28px;
-    border: 1px dashed var(--color-doc-outline);
-    border-radius: 8px;
+    padding: 20px 20px 1px 19px;
+    /* The dashed frame is a Figma construction artefact (feedback video 1:24): not drawn, space kept. */
+    border: 1px solid transparent;
   }
   .columna--izquierda {
-    gap: 42px;
+    gap: 41px;
   }
   .columna--derecha {
     gap: 66px;
   }
 
+  /* Figma spaces the right column by hand: offsets from the even gap. */
+  @media (min-width: 1025px) {
+    .columna--derecha .doc:nth-child(1) .descarga {
+      margin-top: 24px;
+    }
+    .columna--derecha .doc:nth-child(2) {
+      margin-top: -2px;
+    }
+    .columna--derecha .doc:nth-child(3) {
+      margin-top: -39px;
+    }
+    .columna--izquierda .doc:nth-child(4) {
+      margin-top: -14px;
+    }
+    .columna--izquierda .doc:nth-child(4) .descarga {
+      margin-top: 34px;
+    }
+    .columna--izquierda .doc:nth-child(4) h2 {
+      margin-bottom: 28px;
+    }
+  }
   .doc {
     position: relative;
     width: 438px;
@@ -176,7 +118,7 @@ const columns = [
     font-size: var(--fs-32);
     line-height: 1.1;
     text-transform: uppercase;
-    margin-bottom: 28px;
+    margin-bottom: 23px;
   }
   .text {
     color: var(--color-black);
@@ -192,7 +134,7 @@ const columns = [
     display: block;
     width: 146px;
     height: 25px;
-    margin-top: 20px;
+    margin-top: 31px;
     border-radius: 13px;
     background: var(--color-brand-yellow);
     color: var(--color-black);
@@ -201,7 +143,7 @@ const columns = [
     text-align: center;
   }
 
-  /* Tablet and mobile (derived): one column of cards. */
+  /* Tablet and mobile (derived, #1349): one column of cards. */
   @media (max-width: 1024px) {
     .titulo {
       height: auto;
@@ -235,6 +177,52 @@ const columns = [
     }
     .text {
       text-align: left;
+    }
+  }
+
+  /* Mobile: Figma Móvil 440 px frame, 1 u = 1 px of the frame (see spacing.css). Body copy keeps a 14 px floor. */
+  @media (max-width: 640px) {
+    .titulo {
+      padding-bottom: calc(42.5 * var(--u));
+    }
+    .titulo .container {
+      max-width: none;
+      padding-inline: calc(19 * var(--u));
+    }
+    .titulo h1 {
+      max-width: calc(260 * var(--u));
+      padding-top: calc(32.5 * var(--u));
+      font-size: calc(32 * var(--u));
+      line-height: calc(36 * var(--u));
+    }
+    .documentos {
+      row-gap: calc(50 * var(--u));
+      margin: calc(44 * var(--u)) 0 calc(60 * var(--u));
+      padding-inline: calc(27 * var(--u)) calc(28 * var(--u));
+    }
+    .columna {
+      padding: calc(18 * var(--u)) calc(20 * var(--u)) 1px;
+    }
+    .columna--izquierda,
+    .columna--derecha {
+      gap: calc(50 * var(--u));
+    }
+    .doc h2 {
+      margin-bottom: calc(14 * var(--u));
+      font-size: calc(32 * var(--u));
+      line-height: calc(38 * var(--u));
+    }
+    .text {
+      font-size: max(14px, calc(9.4 * var(--u)));
+      line-height: max(20px, calc(11.5 * var(--u)));
+    }
+    .descarga {
+      width: calc(131 * var(--u));
+      height: calc(24 * var(--u));
+      margin-top: calc(21 * var(--u));
+      border-radius: calc(12 * var(--u));
+      font-size: max(12px, calc(12 * var(--u)));
+      line-height: calc(24 * var(--u));
     }
   }
 </style>

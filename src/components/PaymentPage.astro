@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import mlvLogo from "../assets/donativos/mlv-logo.svg";
+import { payment } from "../content/payment";
 import mlvNombre from "../assets/donativos/mlv-nombre.svg";
 
 interface Props {
@@ -11,35 +12,35 @@ interface Props {
   logoAlt: string;
   logoWidth: number;
   logoHeight: number;
+  /** Offset of the logo from the centred position in the Figma frame, in px. */
+  logoDx?: number;
+  logoDy?: number;
   theme: "dark" | "light";
 }
 
-const { title, description, logo, logoAlt, logoWidth, logoHeight, theme } = Astro.props;
+const { title, description, logo, logoAlt, logoWidth, logoHeight, logoDx = 0, logoDy = 0, theme } = Astro.props;
 
 // Copy from the live site mlv-andres.vercel.app (/donativos/binance, /donativos/paypal);
-// the e-mail is masked there and stays masked until the real address is supplied.
+// the e-mail is masked there and stays masked until the real address is supplied (#1310).
 ---
 
-<BaseLayout title={title} description={description} menu={false}>
+<BaseLayout title={title} description={description}>
   <main>
     <header class="cabeza">
-      <a href="/" aria-label="Movimiento Libertario de Venezuela — Inicio">
+      <a href="/" aria-label={payment.homeAriaLabel}>
         <Image src={mlvLogo} alt="" width={154} height={145} class="cabeza__logo" />
-        <Image src={mlvNombre} alt="Movimiento Libertario de Venezuela" width={279} height={107} class="cabeza__nombre" />
+        <Image src={mlvNombre} alt={payment.nameAlt} width={279} height={107} class="cabeza__nombre" />
       </a>
     </header>
 
     <section class={`pago pago--${theme}`}>
       <div class="pago__inner">
-        <Image class="pago__logo" src={logo} alt={logoAlt} width={logoWidth} height={logoHeight} />
-        <h1>CADA COLABORACIÓN<br />CUENTA</h1>
+        <div class="pago__logobox"><Image class="pago__logo" src={logo} alt={logoAlt} width={logoWidth} height={logoHeight} style={`--dx:${logoDx}px;--dy:${logoDy}px`} /></div>
+        <h1>{payment.headingLines[0]}<br />{payment.headingLines[1]}</h1>
         <div class="text">
-          <p>
-            Aquí te dejamos la información necesaria para realizar la colaboración, ante cualquier duda no dudes en comunicarte con el siguiente correo ************
-          </p>
-          <p>Gracias por apoyarnos y seguir con nosotros pana libertario</p>
+          {payment.paragraphs.map((text) => <p>{text}</p>)}
         </div>
-        <span class="pago__cta">SOLICITA TU INFORMACIÓN</span>
+        <span class="pago__cta">{payment.ctaLabel}</span>
       </div>
     </section>
   </main>
@@ -83,27 +84,31 @@ const { title, description, logo, logoAlt, logoWidth, logoHeight, theme } = Astr
     margin-inline: auto;
     padding: 88px 0 251px;
   }
-  .pago__logo {
+  .pago__logobox {
+    height: 166px;
+  }
+  .pago :global(.pago__logo) {
     display: block;
     margin-inline: auto;
+    transform: translate(var(--dx, 0), var(--dy, 0));
   }
   .pago h1 {
     max-width: 640px;
-    margin-top: 123px;
+    margin-top: 84px;
     font-size: var(--fs-48);
-    line-height: 1.2;
+    line-height: 55px;
     text-transform: uppercase;
   }
   .text {
-    max-width: 1090px;
-    margin-top: 30px;
+    max-width: 1148px;
+    margin-top: 19px;
     font-family: var(--font-body);
     font-size: var(--fs-18);
-    line-height: 1.3;
+    line-height: var(--lh-normal);
     text-align: justify;
   }
   .text p + p {
-    margin-top: 20px;
+    margin-top: 22px;
   }
   .pago__cta {
     display: inline-flex;
@@ -112,7 +117,7 @@ const { title, description, logo, logoAlt, logoWidth, logoHeight, theme } = Astr
     min-width: 241px;
     height: 43px;
     margin-top: 30px;
-    padding-inline: 28px;
+    padding-inline: 19px;
     border-radius: 95px;
     background: var(--color-brand-yellow);
     color: var(--color-ink);
@@ -121,7 +126,7 @@ const { title, description, logo, logoAlt, logoWidth, logoHeight, theme } = Astr
     white-space: nowrap;
   }
 
-  /* Tablet and mobile (derived): smaller header and column padding. */
+  /* Tablet and mobile (derived, #1349): smaller header and column padding. */
   @media (max-width: 1024px) {
     .cabeza {
       height: 150px;
@@ -150,27 +155,80 @@ const { title, description, logo, logoAlt, logoWidth, logoHeight, theme } = Astr
       font-size: var(--fs-16);
     }
   }
+  /* Above 640 px the page draws its own gold header; the Móvil frame uses the site menu bar. */
+  @media (min-width: 641px) {
+    :global(.menu) {
+      display: none;
+    }
+  }
+
+  /* Mobile: Figma Móvil 440 px frame, 1 u = 1 px of the frame (see spacing.css). Body band 644 u under the menu. */
   @media (max-width: 640px) {
     .cabeza {
-      height: 110px;
+      display: none;
     }
-    .cabeza :global(.cabeza__logo) {
-      width: 64px;
+    .pago__inner {
+      position: relative;
+      max-width: none;
+      min-height: calc(644 * var(--u));
+      margin: 0;
+      padding: 0 0 0 calc(42 * var(--u));
     }
-    .cabeza :global(.cabeza__nombre) {
-      width: 120px;
+    .pago--light .pago__inner {
+      padding-left: calc(56 * var(--u));
+    }
+    .pago__logobox {
+      display: flow-root;
+      height: calc(288 * var(--u));
+      margin-left: calc(-42 * var(--u));
+    }
+    .pago--light .pago__logobox {
+      height: calc(266 * var(--u));
+      margin-left: calc(-56 * var(--u));
+    }
+    .pago :global(.pago__logo) {
+      width: calc(308 * var(--u));
+      max-width: none;
+      height: auto;
+      margin-top: calc(60 * var(--u));
+      transform: none;
+    }
+    .pago--light .pago__logo,
+    .pago--light :global(.pago__logo) {
+      width: calc(320 * var(--u));
+      margin-top: calc(128 * var(--u));
     }
     .pago h1 {
-      font-size: var(--fs-32);
+      max-width: none;
+      margin-top: 0;
+      font-size: calc(24 * var(--u));
+      line-height: calc(28 * var(--u));
     }
     .text {
+      width: calc(342 * var(--u));
+      margin-top: calc(29.5 * var(--u));
+      font-size: max(14px, calc(11.8 * var(--u)));
+      line-height: calc(15 * var(--u));
       text-align: left;
     }
+    .text p + p {
+      margin-top: calc(15 * var(--u));
+    }
     .pago__cta {
+      position: absolute;
+      left: calc(100 * var(--u));
+      top: calc(562 * var(--u));
+      margin-top: 0;
       min-width: 0;
-      width: 100%;
-      white-space: normal;
-      text-align: center;
+      width: calc(241 * var(--u));
+      height: calc(43 * var(--u));
+      padding-inline: 0;
+      border-radius: calc(95 * var(--u));
+      font-size: calc(18 * var(--u));
+    }
+    .pago--light .pago__cta {
+      left: calc(114 * var(--u));
+      top: calc(540 * var(--u));
     }
   }
 </style>

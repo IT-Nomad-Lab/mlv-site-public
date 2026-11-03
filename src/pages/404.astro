@@ -1,12 +1,13 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { notFound } from "../content/404";
 ---
 
-<BaseLayout title="Página no encontrada | MLV" description="La página que buscas no existe.">
+<BaseLayout title={notFound.title} description={notFound.description}>
   <main class="nf">
-    <h1 class="nf__title">404</h1>
-    <p class="nf__text">La página que buscas no existe o fue movida.</p>
-    <a class="nf__link" href="/">Volver al inicio</a>
+    <h1 class="nf__title">{notFound.heading}</h1>
+    <p class="nf__text">{notFound.text}</p>
+    <a class="nf__link" href="/">{notFound.linkLabel}</a>
   </main>
 </BaseLayout>
 

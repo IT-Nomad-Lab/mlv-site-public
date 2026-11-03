@@ -2,86 +2,31 @@
 import logo from "../assets/footer/logo-mlv.svg";
 import socialFiD from "../assets/footer/facebook.svg";
 import socialX from "../assets/footer/x.svg";
+import { columns, footer, social } from "../content/footer";
 
-// Footer link columns as drawn in the Inicio frame (Pie de web, 2078:482).
-// The design shows no link targets; they come from the example site
-// (mlv-andres.vercel.app). "Donativos" is not in the design, it is on the live site.
-type Item = string | { label: string; href: string; external?: boolean };
-const MEMBERS = "https://miembros.movimientolibertario.org/";
-const columns: { title: string; href: string; external?: boolean; items: Item[] }[] = [
-  {
-    title: "Organización",
-    href: "/organizacion",
-    items: [
-      { label: "Estructura", href: "/organizacion" },
-      { label: "Coordinación", href: "/organizacion#org-block-coordinacion" },
-      { label: "Junta Directiva", href: "/organizacion#org-block-junta" },
-      { label: "Comisión", href: "/organizacion#org-block-comision" },
-      { label: "Representantes", href: "/organizacion#org-block-representantes" },
-    ],
-  },
-  {
-    title: "EQUIPO",
-    href: "/organizacion",
-    items: [
-      { label: "Sala Situacional", href: "/organizacion" },
-      { label: "Venezuela Help", href: "/organizacion" },
-    ],
-  },
-  {
-    title: "RECURSOS",
-    href: "/documentos",
-    items: [
-      { label: "Estatutos", href: "/documentos#recursos-doc-estatutos" },
-      { label: "Liderazgo", href: "/documentos#recursos-doc-liderazgo" },
-      { label: "Informes", href: "/documentos#recursos-doc-informes" },
-      { label: "Electoral", href: "/documentos#recursos-doc-electoral" },
-      { label: "Membresía", href: "/documentos#recursos-doc-membresia" },
-      { label: "Valores", href: "/documentos#recursos-doc-valores" },
-      { label: "Estructura", href: "/documentos#recursos-doc-estructura" },
-    ],
-  },
-  {
-    title: "BLOG",
-    href: "/blog",
-    items: [
-      { label: "Opinión", href: "/blog#opinion" },
-      { label: "Comunicados", href: "/blog#comunicados" },
-    ],
-  },
-  {
-    title: "AFILICIÓN",
-    href: MEMBERS,
-    external: true,
-    items: [
-      { label: "Donativos", href: "/donativos" },
-      { label: "Registro", href: MEMBERS, external: true },
-    ],
-  },
-];
-
+// Copy and link targets live in src/content/footer.ts.
 // The Facebook, LinkedIn and Telegram icons are one SVG drawn in Figma; each link
-// covers its circle (left/width in % of the strip). Targets from the example site.
-const social = [
-  { label: "Facebook", href: "https://www.facebook.com/MLVNacional/", left: 0, width: 26 },
-  { label: "LinkedIn", href: "https://ve.linkedin.com/company/movimientolibertariovzla", left: 37, width: 26 },
-  { label: "Telegram", href: "https://t.me/MovLibVzla", left: 74, width: 26 },
+// covers its circle (left/width in % of the strip).
+const geometry = [
+  { left: 0, width: 26 },
+  { left: 37, width: 26 },
+  { left: 74, width: 26 },
 ];
 ---
 
 <footer class="footer">
   <div class="footer__share">
     <div class="footer__inner">
-      <p>comparte la libertad:</p>
+      <p>{footer.shareText}</p>
       <span class="footer__social">
         <img src={socialFiD.src} alt="" width="119" height="31" />
         {
-          social.map((s) => (
-            <a class="footer__social-link" style={`left:${s.left}%;width:${s.width}%`} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} />
+          social.map((s, i) => (
+            <a class="footer__social-link" style={`left:${geometry[i].left}%;width:${geometry[i].width}%`} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} />
           ))
         }
       </span>
-      <a href="https://x.com/mlvnacional" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img src={socialX.src} alt="" width="26" height="27" /></a>
+      <a href="https://x.com/mlvnacional" target="_blank" rel="noopener noreferrer" aria-label={footer.xAriaLabel}><img src={socialX.src} alt="" width="26" height="27" /></a>
     </div>
   </div>
   <div class="footer__body">
@@ -97,12 +42,12 @@ const social = [
         ))
       }
       <div class="footer__brand">
-        <img src={logo.src} alt="Movimiento Libertario de Venezuela" width="194" height="189" />
-        <p>política de privacidad</p>
+        <img src={logo.src} alt={footer.logoAlt} width="166" height="121" />
+        <p>{footer.privacy}</p>
       </div>
     </div>
     <p class="footer__legal footer__inner">
-      © 2026 movimiento libertario de venezuela. todos los derechos reservados
+      {footer.legal}
     </p>
   </div>
 </footer>
@@ -180,6 +125,49 @@ const social = [
     text-decoration: none;
   }
 
+  /* Desktop geometry as measured in the Figma frame (1440 px). */
+  @media (min-width: 1025px) {
+    .footer__share .footer__inner {
+      gap: 0;
+      padding-left: 111px;
+    }
+    .footer__share p {
+      flex: 0 0 180px;
+      white-space: nowrap;
+    }
+    .footer__social {
+      margin-right: 18px;
+    }
+    .footer__grid section:nth-child(2) {
+      margin-left: 14px;
+    }
+    .footer__grid section:nth-child(4) {
+      margin-left: 10px;
+    }
+    .footer__grid section:nth-child(5) {
+      margin-left: 14px;
+    }
+    .footer__brand {
+      margin: 210px 13px 0 auto;
+    }
+    .footer__brand img {
+      display: block;
+    }
+    .footer__brand p {
+      margin-top: 16px;
+    }
+    .footer__body {
+      position: relative;
+    }
+    .footer__legal {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 394px;
+      margin-top: 0;
+    }
+  }
+
   @media (max-width: 1024px) {
     .footer__grid {
       flex-wrap: wrap;
@@ -197,25 +185,85 @@ const social = [
       padding-bottom: 32px;
     }
   }
+  /* Móvil frame (440 px): share bar 54 px, yellow body 415 px; columns at
+     x 47 / 141 / 231 / 305, the fifth wraps to a second row. */
   @media (max-width: 640px) {
     .footer__share {
-      height: auto;
-      padding-block: 24px;
+      height: calc(54 * var(--u));
     }
     .footer__share .footer__inner {
-      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0;
+      padding-inline: 0;
+      font-size: max(11px, calc(10.6 * var(--u)));
     }
-    ul {
-      font-size: var(--fs-16);
-      line-height: 2;
+    .footer__share p {
+      margin-right: calc(50 * var(--u));
+      white-space: nowrap;
+    }
+    .footer__social img,
+    .footer__share .footer__inner > a img {
+      height: calc(15.4 * var(--u));
+      width: auto;
+    }
+    .footer__body {
+      position: relative;
+      min-height: calc(415 * var(--u));
+      padding: calc(32 * var(--u)) 0 0 calc(32 * var(--u));
+    }
+    .footer__grid {
+      display: grid;
+      grid-template-columns: repeat(4, auto);
+      justify-content: start;
+      gap: calc(6 * var(--u)) calc(14 * var(--u));
+      padding-inline: 0;
+      margin: 0;
+      max-width: none;
+    }
+    .footer__grid section:nth-child(n) {
+      margin-left: 0;
+      min-width: 0;
+    }
+    ul,
+    h2 {
+      font-size: max(11px, calc(9.3 * var(--u)));
+      line-height: max(15px, calc(15.5 * var(--u)));
     }
     h2 {
-      font-size: var(--fs-16);
-      margin-bottom: 8px;
+      line-height: max(15px, calc(16 * var(--u)));
+      margin-bottom: calc(19 * var(--u));
+    }
+    .footer__brand {
+      position: static;
+      margin: 0;
+      flex-basis: auto;
+    }
+    .footer__brand img {
+      position: absolute;
+      right: calc(34 * var(--u));
+      top: calc(313 * var(--u));
+      display: block;
+      width: calc(55 * var(--u));
+      height: auto;
+    }
+    .footer__brand p {
+      position: absolute;
+      left: calc(36 * var(--u));
+      top: calc(362 * var(--u));
+      margin: 0;
+      white-space: nowrap;
+      font-size: max(11px, calc(10 * var(--u)));
+      line-height: max(13px, calc(11 * var(--u)));
     }
     .footer__legal {
-      margin-top: 24px;
-      line-height: 1.5;
+      position: absolute;
+      left: calc(33 * var(--u));
+      right: 0;
+      top: calc(392 * var(--u));
+      margin: 0;
+      padding: 0;
+      font-size: max(11px, calc(10 * var(--u)));
+      line-height: max(13px, calc(11 * var(--u)));
     }
   }
 </style>

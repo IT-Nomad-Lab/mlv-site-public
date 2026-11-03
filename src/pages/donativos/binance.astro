@@ -1,14 +1,17 @@
 ---
+import { binancePage } from "../../content/payment";
 import PaymentPage from "../../components/PaymentPage.astro";
 import logo from "../../assets/donativos/binance-logo.svg";
 ---
 
 <PaymentPage
-  title="Binance | Donativos | Movimiento Libertario de Venezuela"
-  description="Información para colaborar con el Movimiento Libertario de Venezuela a través de Binance."
+  title={binancePage.title}
+  description={binancePage.description}
   logo={logo}
-  logoAlt="Binance"
+  logoAlt={binancePage.logoAlt}
   logoWidth={307}
   logoHeight={166}
+  logoDx={-2}
+  logoDy={0}
   theme="dark"
 />
