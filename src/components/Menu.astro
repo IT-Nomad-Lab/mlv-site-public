@@ -173,6 +173,23 @@ const items = menu.items;
   }
 
   /* Tablet and below: the five buttons no longer fit next to the logo. */
+  /* Just above the burger breakpoint the 1440 px bar does not fit: the buttons give way. */
+  @media (min-width: 1101px) and (max-width: 1330px) {
+    .menu__inner {
+      padding-inline: 24px;
+    }
+    nav {
+      margin-right: 0;
+    }
+    li a,
+    li span,
+    li:first-child a,
+    li:first-child span,
+    li:last-child a,
+    li:last-child span {
+      width: min(184px, calc((100vw - 330px) / 5));
+    }
+  }
   @media (max-width: 1100px) {
     .menu__mark,
     .menu__wordmark {

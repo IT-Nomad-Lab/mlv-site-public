@@ -177,8 +177,9 @@ const rows = copy.rows;
   }
   .fila__articles {
     display: grid;
-    grid-template-columns: repeat(2, 531px);
-    column-gap: 121px;
+    grid-template-columns: repeat(2, minmax(0, 531px));
+    column-gap: min(121px, 6vw);
+    justify-content: space-between;
   }
   /* Figma draws the right card of each row 2 px lower than the left one. */
   @media (min-width: 1025px) {
@@ -195,7 +196,8 @@ const rows = copy.rows;
     display: block;
   }
   .articulo img {
-    width: 531px;
+    width: 100%;
+    max-width: 531px;
     height: 296px;
     object-fit: cover;
   }

@@ -67,8 +67,9 @@ const columns = [
   /* Two columns: left 576 px at x 60, right 576 px at x 783, both from y 515. */
   .documentos {
     display: grid;
-    grid-template-columns: 576px 576px;
-    column-gap: 147px;
+    grid-template-columns: repeat(2, minmax(0, 576px));
+    column-gap: min(147px, 6vw);
+    justify-content: space-between;
     align-items: start;
     max-width: var(--page-width);
     margin: 81px auto 104px;

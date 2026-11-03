@@ -131,9 +131,10 @@ const photos = [
     height: 383px;
     overflow: hidden;
   }
+  /* The photo keeps its Figma size and stays centred on wide screens (-19 px at 1440). */
   .cabecera__photo {
     position: absolute;
-    left: -19px;
+    left: calc(50% - 739px);
     top: -277px;
     width: 1463px;
     height: 971px;
@@ -217,6 +218,19 @@ const photos = [
   .card h2 {
     margin-bottom: 53px;
     height: 74px;
+  }
+  @media (min-width: 1025px) and (max-width: 1439px) {
+    /* Below the 1440 px frame the card column gives way to the 584 px photo column. */
+    .estructura {
+      grid-template-columns: minmax(0, 1fr) 584px;
+    }
+    .estructura__cards {
+      min-width: 0;
+    }
+    .card {
+      height: auto;
+      min-height: 260px;
+    }
   }
   @media (min-width: 1025px) {
     /* Figma sets the two-line card titles on a 56 px pitch. */

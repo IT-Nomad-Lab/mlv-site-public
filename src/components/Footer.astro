@@ -42,7 +42,7 @@ const geometry = [
         ))
       }
       <div class="footer__brand">
-        <img src={logo.src} alt={footer.logoAlt} width="166" height="121" />
+        <img src={logo.src} alt={footer.logoAlt} width="104" height="120" />
         <p>{footer.privacy}</p>
       </div>
     </div>
@@ -92,7 +92,7 @@ const geometry = [
   }
   .footer__grid {
     display: flex;
-    gap: 48px;
+    gap: min(48px, 2.5vw);
     align-items: flex-start;
   }
   h2 {
@@ -112,6 +112,11 @@ const geometry = [
     text-align: center;
     font-family: var(--font-display);
     font-size: var(--fs-16);
+  }
+  .footer__brand img {
+    width: auto;
+    height: 121px;
+    margin-inline: auto;
   }
   .footer__legal {
     margin-top: 48px;

@@ -90,9 +90,11 @@ const options = copy.options;
   }
   .opciones__box {
     display: grid;
-    grid-template-columns: repeat(2, 488px);
-    column-gap: 129px;
+    grid-template-columns: repeat(2, minmax(0, 488px));
+    column-gap: min(129px, 5vw);
+    justify-content: space-between;
     width: 1145px;
+    max-width: 100%;
     margin: 43px auto 0;
     padding: 21px 21px 30px;
     /* The dashed frame is a Figma construction artefact (feedback video 0:1:24): not drawn, space kept. */
