@@ -39,13 +39,13 @@ const items = menu.items;
                     href={item.href}
                     target={"external" in item ? "_blank" : undefined}
                     rel={"external" in item ? "noopener" : undefined}
-                    style={`background-image:url(${bg})`}
+                    style={`--shape:url(${bg})`}
                     aria-current={item.key === current ? "page" : undefined}
                   >
                     {item.label}
                   </a>
                 ) : (
-                  <span style={`background-image:url(${bg})`}>{item.label}</span>
+                  <span style={`--shape:url(${bg})`}>{item.label}</span>
                 )}
               </li>
             );
@@ -129,6 +129,7 @@ const items = menu.items;
     width: 184px;
     height: 35px;
     padding-top: 5px;
+    background-image: var(--shape);
     background-repeat: no-repeat;
     background-size: 100% 34px;
     color: var(--color-black);
@@ -236,10 +237,22 @@ const items = menu.items;
       flex-direction: column;
       gap: 10px;
     }
-    li a,
-    li span {
+    /* Burger menu: equal, centred rectangles instead of the slanted shapes.
+       :nth-child(n) outranks the first/last widths above. */
+    li:nth-child(n) a,
+    li:nth-child(n) span {
       width: 100%;
       max-width: 320px;
+      height: 44px;
+      margin-inline: auto;
+      padding-top: 0;
+      line-height: 34px;
+      background-image: none;
+      border: 5px solid var(--color-white);
+    }
+    li:nth-child(n) a::before {
+      height: 100%;
+      clip-path: none;
     }
   }
 
