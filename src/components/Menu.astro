@@ -192,6 +192,15 @@ const items = menu.items;
     }
   }
   @media (max-width: 1100px) {
+    /* The bar stays at the top while scrolling; anchors and focus land below it. */
+    .menu {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    :global(html) {
+      scroll-padding-top: var(--menu-height);
+    }
     .menu__mark,
     .menu__wordmark {
       height: 48px;
@@ -229,6 +238,10 @@ const items = menu.items;
       padding: 16px var(--page-gutter) 24px;
       background: var(--color-brand-yellow);
       border-top: 2px solid var(--color-black);
+      /* Short screens (phone on its side): the open menu scrolls on its own. */
+      box-sizing: border-box;
+      max-height: calc(100dvh - var(--menu-height));
+      overflow-y: auto;
     }
     .menu--open nav {
       display: block;
