@@ -22,7 +22,7 @@ export const blog = {
   rows: [
     {
       id: "opinion",
-      label: "OPINIÓN Y analisis",
+      label: "OPINIÓN Y análisis",
       articles: [placeholderArticle, placeholderArticle],
     },
     {

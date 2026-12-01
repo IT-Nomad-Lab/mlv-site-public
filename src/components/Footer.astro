@@ -213,7 +213,8 @@ const geometry = [
     }
     .footer__body {
       position: relative;
-      min-height: calc(415 * var(--u));
+      /* Room for the copyright to wrap onto two lines below the privacy link. */
+      min-height: max(calc(415 * var(--u)), calc(372 * var(--u) + 43px));
       padding: calc(32 * var(--u)) 0 0 calc(32 * var(--u));
     }
     .footer__grid {
@@ -264,7 +265,8 @@ const geometry = [
       position: absolute;
       left: calc(33 * var(--u));
       right: 0;
-      top: calc(392 * var(--u));
+      bottom: calc(10 * var(--u));
+      text-wrap: balance;
       margin: 0;
       padding: 0;
       font-size: max(11px, calc(10 * var(--u)));

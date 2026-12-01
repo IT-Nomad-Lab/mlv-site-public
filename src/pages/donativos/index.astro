@@ -197,8 +197,8 @@ const options = copy.options;
   /* Mobile: Figma Móvil 440 px frame, 1 u = 1 px of the frame (see spacing.css). */
   @media (max-width: 640px) {
     .porque {
-      height: calc(191 * var(--u));
-      padding-bottom: 0;
+      height: auto;
+      padding-bottom: calc(24 * var(--u));
     }
     .porque__inner {
       row-gap: calc(9.5 * var(--u));
@@ -212,15 +212,14 @@ const options = copy.options;
     .porque .text {
       align-self: start;
       font-size: max(14px, calc(9 * var(--u)));
-      line-height: calc(12 * var(--u));
+      line-height: max(18px, calc(12 * var(--u)));
     }
     .porque .text p + p {
-      margin-top: calc(12 * var(--u));
+      margin-top: 1lh;
     }
     .opciones {
-      margin: calc(38 * var(--u)) 0 0;
+      margin: calc(38 * var(--u)) 0 calc(40 * var(--u));
       padding: 0;
-      height: calc(414 * var(--u));
     }
     .opciones h2 {
       font-size: calc(20.1 * var(--u));
@@ -232,9 +231,10 @@ const options = copy.options;
       padding: 0;
     }
     .opcion {
-      position: relative;
-      height: calc(173 * var(--u));
       padding-left: calc(56 * var(--u));
+    }
+    .opcion + .opcion {
+      margin-top: calc(28 * var(--u));
     }
     .opcion h3 {
       margin-left: calc(-56 * var(--u));
@@ -246,15 +246,13 @@ const options = copy.options;
       width: calc(318 * var(--u));
       margin-top: calc(20 * var(--u));
       font-size: max(14px, calc(9.25 * var(--u)));
-      line-height: calc(12 * var(--u));
+      line-height: max(18px, calc(12 * var(--u)));
     }
     .opcion .text p + p {
-      margin-top: calc(12 * var(--u));
+      margin-top: 1lh;
     }
     .opcion__cta {
-      left: calc(70 * var(--u));
-      bottom: auto;
-      top: calc(112.5 * var(--u));
+      margin: calc(20 * var(--u)) 0 0 calc(14 * var(--u));
       justify-content: center;
       min-width: 0;
       width: calc(174 * var(--u));
@@ -263,8 +261,7 @@ const options = copy.options;
       font-size: max(12px, calc(13.2 * var(--u)));
     }
     .opcion:nth-child(2) .opcion__cta {
-      left: calc(75 * var(--u));
-      top: calc(122 * var(--u));
+      margin-left: calc(19 * var(--u));
     }
   }
 </style>
