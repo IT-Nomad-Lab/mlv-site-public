@@ -57,3 +57,19 @@ button:focus-visible {
   outline: 3px solid currentColor;
   outline-offset: 3px;
 }
+
+/* Skip link: off screen until a keyboard user tabs to it. */
+.skip {
+  position: absolute;
+  z-index: 30;
+  top: 8px;
+  left: 8px;
+  padding: 10px 16px;
+  background: var(--color-white);
+  color: var(--color-black);
+  font-family: var(--font-display);
+  transform: translateY(-200%);
+}
+.skip:focus {
+  transform: none;
+}

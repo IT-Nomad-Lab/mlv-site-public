@@ -31,6 +31,7 @@ const ogImage = new URL("/og.jpg", Astro.site ?? Astro.url).href;
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
+    <a class="skip" href="#contenido">{site.skipLink}</a>
     {menu && <Menu current={current} />}
     <slot />
     <Footer />

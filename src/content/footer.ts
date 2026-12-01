@@ -47,7 +47,7 @@ export const columns: FooterColumn[] = [
     ],
   },
   {
-    title: "AFILICIÓN",
+    title: "AFILIACIÓN",
     href: MEMBERS,
     external: true,
     items: [

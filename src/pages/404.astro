@@ -4,7 +4,7 @@ import { notFound } from "../content/404";
 ---
 
 <BaseLayout title={notFound.title} description={notFound.description}>
-  <main class="nf">
+  <main id="contenido" class="nf">
     <h1 class="nf__title">{notFound.heading}</h1>
     <p class="nf__text">{notFound.text}</p>
     <a class="nf__link" href="/">{notFound.linkLabel}</a>

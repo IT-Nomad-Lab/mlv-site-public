@@ -22,7 +22,7 @@ const geometry = [
         <img src={socialFiD.src} alt="" width="119" height="31" />
         {
           social.map((s, i) => (
-            <a class="footer__social-link" style={`left:${geometry[i].left}%;width:${geometry[i].width}%`} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} />
+            <a class="footer__social-link" style={`--left:${geometry[i].left}%;--width:${geometry[i].width}%`} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} />
           ))
         }
       </span>
@@ -67,6 +67,8 @@ const geometry = [
     position: absolute;
     top: 0;
     height: 100%;
+    left: var(--left);
+    width: var(--width);
     border-radius: 50%;
   }
   .footer__share {
@@ -206,16 +208,35 @@ const geometry = [
       margin-right: calc(50 * var(--u));
       white-space: nowrap;
     }
+    /* Tap targets are at least 24 px (WCAG 2.5.8). 17 px icons put the circle
+       centres 24 px apart, so the targets do not overlap. */
     .footer__social img,
     .footer__share .footer__inner > a img {
-      height: calc(15.4 * var(--u));
+      height: max(17px, calc(15.4 * var(--u)));
       width: auto;
+    }
+    .footer__social-link {
+      left: calc(var(--left) + var(--width) / 2 - 12px);
+      top: calc(50% - 12px);
+      width: 24px;
+      height: 24px;
+    }
+    .footer__share .footer__inner > a {
+      display: grid;
+      place-items: center;
+      min-width: 24px;
+      height: 24px;
+      margin-left: 4px;
+    }
+    .footer h2 a,
+    .footer li a {
+      display: block;
     }
     .footer__body {
       position: relative;
       /* Room for the copyright to wrap onto two lines below the privacy link. */
       min-height: max(calc(415 * var(--u)), calc(372 * var(--u) + 43px));
-      padding: calc(32 * var(--u)) 0 0 calc(32 * var(--u));
+      padding: calc(32 * var(--u)) 0 calc(110 * var(--u)) calc(32 * var(--u));
     }
     .footer__grid {
       display: grid;
@@ -233,11 +254,10 @@ const geometry = [
     ul,
     h2 {
       font-size: max(11px, calc(9.3 * var(--u)));
-      line-height: max(15px, calc(15.5 * var(--u)));
+      line-height: max(24px, calc(15.5 * var(--u)));
     }
     h2 {
-      line-height: max(15px, calc(16 * var(--u)));
-      margin-bottom: calc(19 * var(--u));
+      margin-bottom: calc(10 * var(--u));
     }
     .footer__brand {
       position: static;
@@ -247,7 +267,7 @@ const geometry = [
     .footer__brand img {
       position: absolute;
       right: calc(34 * var(--u));
-      top: calc(313 * var(--u));
+      bottom: calc(10 * var(--u) + 28px);
       display: block;
       width: calc(55 * var(--u));
       height: auto;
@@ -255,7 +275,7 @@ const geometry = [
     .footer__brand p {
       position: absolute;
       left: calc(36 * var(--u));
-      top: calc(362 * var(--u));
+      bottom: calc(10 * var(--u) + 30px);
       margin: 0;
       white-space: nowrap;
       font-size: max(11px, calc(10 * var(--u)));

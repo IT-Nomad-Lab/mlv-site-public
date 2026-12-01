@@ -26,15 +26,16 @@ const photos = [
   description={copy.description}
   current="organizacion"
 >
-  <main>
+  <main id="contenido">
     <section class="cabecera" aria-label={copy.cabecera.ariaLabel}>
       <Image
         class="cabecera__photo"
         src={cabecera}
         alt=""
-        widths={[1440, 2880]}
-        sizes="1440px"
+        widths={[480, 720, 960, 1440, 2880]}
+        sizes="(max-width: 1024px) max(100vw, 362px), 1440px"
         loading="eager"
+        fetchpriority="high"
       />
     </section>
 
