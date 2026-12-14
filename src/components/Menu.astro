@@ -175,23 +175,23 @@ const items = menu.items;
 
   /* Tablet and below: the five buttons no longer fit next to the logo. */
   /* Just above the burger breakpoint the 1440 px bar does not fit: the buttons give way. */
-  @media (min-width: 1101px) and (max-width: 1330px) {
-    .menu__inner {
+  @media (min-width: 1025px) and (max-width: 1330px) {
+    :global(html:not(.fit)) .menu__inner {
       padding-inline: 24px;
     }
-    nav {
+    :global(html:not(.fit)) nav {
       margin-right: 0;
     }
-    li a,
-    li span,
-    li:first-child a,
-    li:first-child span,
-    li:last-child a,
-    li:last-child span {
+    :global(html:not(.fit)) li a,
+    :global(html:not(.fit)) li span,
+    :global(html:not(.fit)) li:first-child a,
+    :global(html:not(.fit)) li:first-child span,
+    :global(html:not(.fit)) li:last-child a,
+    :global(html:not(.fit)) li:last-child span {
       width: min(184px, calc((100vw - 330px) / 5));
     }
   }
-  @media (max-width: 1100px) {
+  @media (max-width: 1024px) {
     /* The bar stays at the top while scrolling; anchors and focus land below it. */
     .menu {
       position: sticky;

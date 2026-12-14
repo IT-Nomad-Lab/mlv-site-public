@@ -10,6 +10,7 @@
   --stack-gap: 30px;        /* hero heading to paragraph */
   --menu-height: 158px;
   --footer-height: 569px;
+  --vw: 1vw;
 }
 /* Custom properties cannot be used inside @media. Breakpoint values (derived):
    tablet 1024px, mobile 640px. Below them the gutter and menu height shrink. */

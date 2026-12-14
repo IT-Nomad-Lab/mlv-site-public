@@ -31,6 +31,20 @@ const ogImage = new URL("/og.jpg", Astro.site ?? Astro.url).href;
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
+    <script is:inline>
+      // Above 1024 px the whole 1440 px Figma frame scales with the window, so the images keep
+      // their proportion on any screen. --vw is 1% of the layout width, for CSS that sized by vw.
+      const fit = () => {
+        const root = document.documentElement;
+        const on = innerWidth > 1024;
+        root.classList.toggle("fit", on);
+        root.style.setProperty("--vw", on ? "14.4px" : "1vw");
+        document.body.style.zoom = on ? root.clientWidth / 1440 : "";
+      };
+      fit();
+      addEventListener("resize", fit);
+      addEventListener("DOMContentLoaded", fit); // again once the page is tall enough to have a scrollbar
+    </script>
     <a class="skip" href="#contenido">{site.skipLink}</a>
     {menu && <Menu current={current} />}
     <slot />

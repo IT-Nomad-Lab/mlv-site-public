@@ -33,7 +33,7 @@ const photos = [
         src={cabecera}
         alt=""
         widths={[480, 720, 960, 1440, 2880]}
-        sizes="(max-width: 1024px) max(100vw, 362px), 1440px"
+        sizes="(max-width: 1024px) max(100vw, 362px), max(1440px, 100vw)"
         loading="eager"
         fetchpriority="high"
       />
@@ -114,7 +114,7 @@ const photos = [
                 src={p.src}
                 alt=""
                 widths={[584, 1168]}
-                sizes="584px"
+                sizes="max(584px, 40.5vw)"
                 style={`--l:${p.box.left};--t:${p.box.top};--w:${p.box.width};--h:${p.box.height}`}
               />
             </div>
@@ -222,13 +222,13 @@ const photos = [
   }
   @media (min-width: 1025px) and (max-width: 1439px) {
     /* Below the 1440 px frame the card column gives way to the 584 px photo column. */
-    .estructura {
+    :global(html:not(.fit)) .estructura {
       grid-template-columns: minmax(0, 1fr) 584px;
     }
-    .estructura__cards {
+    :global(html:not(.fit)) .estructura__cards {
       min-width: 0;
     }
-    .card {
+    :global(html:not(.fit)) .card {
       height: auto;
       min-height: 260px;
     }

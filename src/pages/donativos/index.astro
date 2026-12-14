@@ -91,7 +91,7 @@ const options = copy.options;
   .opciones__box {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 488px));
-    column-gap: min(129px, 5vw);
+    column-gap: min(129px, calc(5 * var(--vw)));
     justify-content: space-between;
     width: 1145px;
     max-width: 100%;

@@ -33,7 +33,7 @@ const rows = copy.rows;
         src={destacado}
         alt={copy.featured.photoAlt}
         widths={[858, 1716]}
-        sizes="858px"
+        sizes="max(858px, 59.5vw)"
         loading="eager"
       />
     </section>
@@ -48,7 +48,7 @@ const rows = copy.rows;
             {row.articles.map((a) => (
               <article class="articulo">
                 <a class="articulo__link" href="/articulo">
-                  <Image src={articulo} alt="" widths={[531, 1062]} sizes="531px" />
+                  <Image src={articulo} alt="" widths={[531, 1062]} sizes="max(531px, 36.8vw)" />
                   <p class="articulo__author">{copy.authorPrefix}{a.author}</p>
                   <p class="articulo__body">{a.body}</p>
                 </a>
@@ -178,7 +178,7 @@ const rows = copy.rows;
   .fila__articles {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 531px));
-    column-gap: min(121px, 6vw);
+    column-gap: min(121px, calc(6 * var(--vw)));
     justify-content: space-between;
   }
   /* Figma draws the right card of each row 2 px lower than the left one. */
